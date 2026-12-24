@@ -4,6 +4,13 @@
   <a href="README.en.md">🇬🇧 English</a>
 </div>
 
+> **Fork 增强说明（基于上游 [`copyangle/SS_tools`](https://github.com/copyangle/SS_tools)）**
+>
+> 本分支在保持上游鸭鸭图编解码格式完全兼容的基础上，新增以下工程增强（[查看 Release 发布包](https://github.com/FengYLL/SS_tools/releases) ｜ [变更日志](CHANGELOG.md)）：
+> - **NumPy 2.x 兼容修复**：修复 LSB 编码在 NumPy 2.x 下触发 `OverflowError` 的问题（兼容 Python 3.10–3.14 / NumPy 2.x，不再局限于 `numpy<=1.26.4`）。
+> - **ComfyUI 前端增强**：按钮注入改为幂等（重开工作流不重复叠加）、支持局域网 `http://` 剪贴板降级、外链集中管理与安全重排。
+> - **自动化测试与发版**：补齐负载往返/节点注册/前端测试套件，并接入 GitHub Actions CI 与 Tag 自动打包 Release。
+
 # Super-SecureMediaProtection鸭鸭图媒体内容保护 V1.3
 
 > 本版重点更新 ComfyUI 前端入口与发布流水线，详见 [CHANGELOG.md](CHANGELOG.md)。
@@ -57,11 +64,11 @@ windows本地工具[下载](https://github.com/copyangle/SS_tools/blob/main/%E9%
 - 部署：
   - 需要安装ffmpeg，可从https://ffmpeg.org/download.html 下载,并添加到环境变量中
   - cd `ComfyUI/custom_nodes/`
-  - git clone git@github.com:copyangle/SS_tools.git
+  - git clone https://github.com/FengYLL/SS_tools.git
   - cd SS_tools
   - pip install -r requirements.txt
 
-- 特别注意：安装完依赖包后确认包moviepy>=2.0，numpy<=1.26.4
+- 特别注意：安装完依赖包后确认包 `moviepy>=2.0`；本分支 v1.3.0 起已兼容 NumPy 2.x（无需再降级到 `numpy<=1.26.4`）。
 
 **组件概览**
 - confyUI节点：
@@ -133,5 +140,3 @@ windows本地工具[下载](https://github.com/copyangle/SS_tools/blob/main/%E9%
 - 如果生成时设置了密码，解码必须提供相同密码，否则会提示校验失败。
 - 移动端网页解码只有以下四种浏览器可用：苹果原生浏览器、苹果微信内浏览器，所有系统谷歌浏览器、firefox浏览器。
 - 本技术功能与zip\rar等压缩软件完全一致，只是展现方式不同，以上软件均可替代。
-
-
