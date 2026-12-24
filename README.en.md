@@ -3,13 +3,20 @@
   <a href="README.en.md">🇬🇧 English</a>
 </div>
 
-# SSTool Super-SecureMediaProtection Media Content Protection V1.2
+> **Fork Enhancements (based on upstream [`copyangle/SS_tools`](https://github.com/copyangle/SS_tools))**
+>
+> This fork remains fully compatible with upstream duck-image payloads and adds the following v1.3.0 improvements ([Releases](https://github.com/FengYLL/SS_tools/releases) | [CHANGELOG](CHANGELOG.md)):
+> - **NumPy 2.x compatibility**: fixed LSB encoding `OverflowError` on NumPy 2.x (verified on Python 3.10–3.14 / NumPy 2.x; no longer restricted to `numpy<=1.26.4`).
+> - **ComfyUI frontend**: idempotent node widget injection, HTTP/LAN clipboard fallback, centralized links, and safe layout reflow.
+> - **Testing & CI/CD**: added round-trip/node/frontend test suites and GitHub Actions CI + tag-triggered Releases.
+
+# SSTool Super-SecureMediaProtection Media Content Protection V1.3
 
 Disclaimer:
 This project is originally designed to offer an interesting file packaging solution, with core functions identical to mainstream compression tools such as ZIP and RAR. All steganography and encryption algorithms are open-sourced.
 This is a completely non-profit project, intended solely for personal learning, academic research, technical demonstration and personal data privacy protection.
 It is prohibited to use this technology for any activities that violate local laws and regulations, or to infringe upon others' data, copyright and other legitimate rights and interests.
-The developer shall not be held liable for any losses, liabilities or legal risks arising from the use of this project, which shall be borne entirely by the user.
+The developer shall not be liable for any losses, liabilities or legal risks arising from the use of this project, which shall be borne entirely by the user.
 Your use or deployment of this project constitutes acceptance of the above terms.
 
 ![Media Protection Tool Demo](https://github.com/copyangle/SS_tools/blob/main/test.png "Duck Image Media Protection Tool")
@@ -47,10 +54,10 @@ Workflow for String
 - Method 1:
   - Requires installation of ffmpeg, available from https://ffmpeg.org/download.html and added to the environment variables
   - cd `ComfyUI/custom_nodes/`
-  - git clone git@github.com:copyangle/SS_tools.git
+  - git clone https://github.com/FengYLL/SS_tools.git
   - cd SS_tools
   - pip install -r requirements.txt
-- ps:moviepy>=2.0，numpy<=1.26.4
+- Note: ensure `moviepy>=2.0`; NumPy 2.x is supported as of v1.3.0 in this fork (no longer requires `numpy<=1.26.4`).
 
 **Component Overview**
 - ConfyUI nodes:
